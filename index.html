@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Forever Mamatha</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0b0b0b;color:#fff;overflow:hidden}
+.page{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;justify-content:center;align-items:center;
+  padding:30px;text-align:center
+}
+.page.active{display:flex}
+button{
+  padding:16px 36px;margin:12px;font-size:18px;border:none;border-radius:12px;
+  background:linear-gradient(135deg,#ff2f92,#ff7eb3);color:#fff;cursor:pointer
+}
+.secondary{background:#222;border:1px solid #555}
+.glow{box-shadow:0 0 18px #ff2f92,0 0 36px #ff7eb3}
+.big{font-size:8vw;font-weight:700;color:#ff5fa2}
+.paragraph{
+  max-width:900px;font-size:1.6rem;line-height:1.7;
+  background:linear-gradient(90deg,#ff9ad5,#ffd6ea,#ff9ad5);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.small{opacity:.85}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="p1" class="page active">
+  <h2>Are you Mamatha? 💖</h2>
+  <button onclick="go('p2')">Yes</button>
+  <button class="secondary" onclick="document.getElementById('msg').innerText='Muskoni Yes Nokku 😊'">No</button>
+  <p id="msg"></p>
+</div>
+
+<!-- PAGE 2 -->
+<div id="p2" class="page">
+  <div class="big">Happy Birthday<br>Naa Mamatha 🎂❤️</div>
+  <p class="small">A soul chosen by God ✝️</p>
+  <button class="glow" onclick="go('agent')">Continue</button>
+</div>
+
+<!-- AGENT -->
+<div id="agent" class="page">
+  <h2>Akhil’s Heart Agent ❤️</h2>
+  <p class="small">Answer correctly to enter his heart</p>
+  <div id="agentQ" class="paragraph"></div>
+  <div>
+    <button onclick="answer(true)">Yes</button>
+    <button class="secondary" onclick="answer(false)">No</button>
+  </div>
+  <p id="agentErr" class="small"></p>
+</div>
+
+<!-- PASSWORD -->
+<div id="p4" class="page">
+  <h2>Password 🔒</h2>
+  <input id="pwd" type="password" style="padding:12px;font-size:18px">
+  <button class="glow" onclick="checkPwd()">Continue</button>
+  <p id="err"></p>
+</div>
+
+<!-- LOVE -->
+<div id="p5" class="page">
+  <h2>Shower Me With Love 💖</h2>
+  <button class="glow" onclick="nextLove()">Show My Love</button>
+  <div id="loveQuote" class="paragraph"></div>
+  <p class="small"><span id="loveCount">0</span>/24</p>
+</div>
+
+<!-- FINAL LETTER -->
+<div id="p6" class="page">
+  <h2>My Heart & My Prayer 💌</h2>
+  <div class="paragraph">
+    Mamatha, I love you more than myself and more than this world 🌍.
+    God joined our hearts and I promise to love you forever ✝️❤️
+  </div>
+  <button class="glow" onclick="go('promise')">Continue</button>
+</div>
+
+<!-- PROMISE -->
+<div id="promise" class="page">
+  <h2>Before God, My Promise to You ✝️</h2>
+  <div class="paragraph">
+    I promise to respect you.<br>
+    I promise to protect your heart.<br>
+    I promise to choose you every day.<br>
+    I promise to love you forever ♾️
+  </div>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* AGENT LOGIC (FIXED) */
+const agentQs=[
+  {q:'Who fell in love first?', correct:true},
+  {q:'Do you love Akhil more than yourself?', correct:true},
+  {q:'Do you accept all boys as your brothers?', correct:true},
+  {q:'Do you accept Akhil as your husband?', correct:true},
+  {q:'Will you stand for Akhil’s love always?', correct:true},
+  {q:'Will you keep Akhil above others?', correct:true},
+  {q:'Would you live with Akhil lifelong?', correct:true}
+];
+let ai=0;
+document.getElementById('agentQ').innerText=agentQs[0].q;
+
+function answer(val){
+  if(!val){
+    document.getElementById('agentErr').innerText='Please answer Yes ❤️';
+    return;
+  }
+  ai++;
+  document.getElementById('agentErr').innerText='';
+  if(ai>=agentQs.length){
+    go('p4');
+  }else{
+    document.getElementById('agentQ').innerText=agentQs[ai].q;
+  }
+}
+
+/* PASSWORD */
+function checkPwd(){
+  if(document.getElementById('pwd').value==='724'){
+    go('p5');
+  }else{
+    document.getElementById('err').innerText='Wrong password 😢';
+  }
+}
+
+/* LOVE QUOTES */
+const loveQuotes=new Array(24).fill(0).map((_,i)=>
+  `This is love quote ${i+1}. I love you deeply, faithfully, and forever. God is at the center ✝️❤️`
+);
+let li=0;
+function nextLove(){
+  document.getElementById('loveQuote').innerText=loveQuotes[li];
+  document.getElementById('loveCount').innerText=li+1;
+  li++;
+  if(li>=24){
+    setTimeout(()=>go('p6'),800);
+  }
+}
+</script>
+
+</body>
+</html>
